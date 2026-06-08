@@ -1,0 +1,91 @@
+body{
+  font-family:Verdana, Geneva, sans-serif;
+  margin: 0px;
+}
+table,th,td{
+  border:1px solid black;
+  border-collapse:collapse;
+  padding: 4px;
+}
+th{
+  background-color: #CCCCCC; 
+}
+input[type="text"], input[type="password"]
+{
+  border-right: #a9a9a9 1px solid;
+  padding-right: 4px;
+  border-top: #a9a9a9 1px solid;
+  padding-left: 4px;
+  padding-bottom: 4px;
+  border-left: #a9a9a9 1px solid;
+  padding-top: 4px;
+  border-bottom: #a9a9a9 1px solid;
+  width: 400px;
+}
+input[type="submit"]
+{
+  width: 200px;
+}
+
+#top_menu{
+  position: fixed;
+  height: 28px;
+  width: 100%;
+  top:0px;
+  left:0px
+  z-order: 10;
+  background-color: #EEEEEE; 
+  border-bottom: 1px solid #666666;
+  opacity: 0.9;
+  padding-top: 6px;
+  padding-left: 6px;
+}
+
+#content{
+  width: 80%;
+  margin-top: 36px;
+  margin-left: 12px;
+}
+
+#sif_unos_div{
+  height: 440px;
+  width: 416px;
+  background-color: #CCCCCC; 
+  margin-top: 20px;
+  padding: 8px;
+  border: 1px solid #000000;
+}
+
+#btn_div{
+  text-align:center;
+  margin-top:20px;
+}
+
+/*LOGIN*/
+#log_div{
+  height: 248px;
+  width: 416px;
+  background-color: #EEEEEE; 
+  margin: 0px;
+  margin: auto;
+  margin-top: 200px;
+  padding: 8px;
+  border: 1px solid #000000;
+}
+#log_error{
+  color: #FF0000;
+}
+#log_title{
+  text-align: center;
+  text-decoration: underline;
+}
+
+/*operateri*/
+#oper_unos_div{
+  height: 466px;
+  width: 416px;
+  background-color: #CCCCCC; 
+  margin-top: 20px;
+  padding: 8px;
+  border: 1px solid #000000;
+}
