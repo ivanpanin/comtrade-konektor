@@ -1,0 +1,39 @@
+---
+description: Konvencije za Comtrade connector API (Viber/SMS, VPN/PUBLIC, logovanje, novi redovi)
+globs: api/**/*.php
+alwaysApply: false
+---
+
+# Comtrade API (`api/`)
+
+## Kanali i konekcije
+
+- Viber: `send_viber.php`, `send_viber_vpn.php`, `send_viber_public.php`
+- SMS: `send_sms.php`, `send_sms_vpn.php`, `send_sms_public.php`
+- Status: `provera_statusa_*` (ne mešati sa `send_*` u izveštaju matrice)
+
+## Logovanje
+
+- File logovi u `/usr/local/logs/` **ostaju**.
+- SQLite: `api/request_logger.php` → `data/comtrade_connector.sqlite`.
+- Na uspeh i grešku pozovi `connectorLogRequest(...)` (ne sme da sruši slanje — catch unutra).
+- Maskiraj `Password` u sačuvanom request body-ju.
+- Ne loguj seed/demo brojeve kao produkciju; `_seed_sample_logs.php` je samo za UI demo.
+
+## MessageText / novi redovi
+
+Posle `xxxdec` / Oracle decode:
+
+```php
+$messageText = str_replace("~", "\n", xxxdec($postMessageText));
+$messageText = str_replace(array("\\r\\n", "\\n", "\\r"), "\n", $messageText);
+```
+
+- Oracle/GET često šalje `~` umesto novog reda.
+- Postman JSON ima literal `\n` (dva karaktera) jer se MessageText vadi iz sirovog stringa, ne preko `json_decode` value unescape.
+
+## Izmene
+
+- Preferiraj izmene u `api/` za connector ponašanje.
+- Ne diraj produkciju „na serveru“ bez eksplicitnog zahteva — predloži patch ako treba.
+- Nemoj menjati `novo_slanje/` bez pitanja.

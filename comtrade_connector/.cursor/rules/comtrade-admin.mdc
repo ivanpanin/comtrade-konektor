@@ -1,0 +1,29 @@
+---
+description: Admin panel — logovi, izveštaj, test slanje za Comtrade connector
+globs: admin/**/*.php
+alwaysApply: false
+---
+
+# Comtrade Admin (`admin/`)
+
+## Stranice
+
+| Stranica | Namena |
+|----------|--------|
+| `pages/logovi.php` | Pretraga SQLite logova (datum, MSISDN, deo teksta, kanal, status) |
+| `pages/izvestaj.php` | Brojevi po PHP + matrica Viber/SMS × VPN/PUBLIC; klik na `send_*.php` filtrira MessageId/telefone; klik na broj grešaka lista te zapise |
+| `pages/slanje.php` | Test slanje: kanal, konekcija, telefon, tekst, primer JSON → lokalni `/api/send_*` |
+| `pages/templates.php` | Viber template CRUD preko Comtrade API; sync u MySQL `templates` |
+| `pages/admin.php` | Admin — tu ide dugme za slanje u Comtrade (`pregled.php` redirectuje ovde) |
+| `dashboard.php` | Početna: opisi i linkovi ka ostalim admin stranicama |
+
+## Baza
+
+- Isti SQLite kao API: `data/comtrade_connector.sqlite` preko `admin/config/logs_db.php`.
+- MySQL `comtrade`: `users` (login + tabovi) i `templates` (sync sa `templates.php`).
+- Matrica i lista poruka broje/prikazuju prvenstveno `send_*` endpoint-e.
+
+## UI
+
+- Bootstrap 5, meni u `includes/menu.php` (relativne putanje `../` kad si u `pages/`).
+- Kredencijali za primere iz `admin/config/comtrade.php` (`comtradeUserCredentials`).
